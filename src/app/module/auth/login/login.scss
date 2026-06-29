@@ -1,0 +1,11 @@
+.btn-purple-submit:hover:not([disabled]) {
+    background-color: #4c1d95;
+    color: #ffffff;
+}
+
+.btn-purple-submit[disabled] {
+    background-color: #581c87;
+    opacity: 0.6;
+    color: #ffffff;
+    cursor: not-allowed !important;
+}

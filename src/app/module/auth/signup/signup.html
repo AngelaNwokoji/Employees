@@ -1,0 +1,113 @@
+<div class="container-fluid p-0 m-0 min-vh-100 overflow-x-hidden">
+  <div class="row g-0 min-vh-100">
+    
+    <div class="col-md-8 banner-side d-flex flex-column justify-content-between p-5 text-white">
+      <div class="brand-logo fw-bold fs-4 tracking-wider">Employees</div>
+      <div class="banner-text my-auto max-w-600">
+        <h1 class="display-4 fw-bold lh-sm mb-4">Scale Your Business Operations</h1>
+        <p class="fs-5 text-purple-light opacity-90">
+          Manage infrastructure, dynamic configurations, and administrative workflows in one robust console.
+        </p>
+      </div>
+      <div class="banner-footer small opacity-70 d-none d-md-block">
+        &copy; 2026 EnterpriseHub Inc. All rights reserved.
+      </div>
+    </div>
+
+    <div class="col-md-4 bg-white d-flex align-items-center justify-content-center p-4 p-md-5">
+      <div class="form-wrapper w-100" style="max-width: 400px;">
+        
+        <div class="form-header mb-4">
+          <h2 class="fw-bold text-dark mb-2">Create Corporate Account</h2>
+          <p class="text-muted small">Register your workspace to get started</p>
+        </div>
+
+        <form [formGroup]="CompanyForm">
+          
+          <div class="mb-3">
+            <label for="companyName" class="form-label small fw-semibold text-secondary">Company Name</label>
+            <input 
+              type="text" 
+              id="companyName" 
+              formControlName="companyName" 
+              class="form-control form-control-lg fs-6" 
+              placeholder="e.g. Acme Corp"
+            >
+            <div *ngIf="companyNameControl?.invalid && companyNameControl?.touched" class="error-container">
+            <small *ngIf="companyNameControl?.errors?.['required']">Required</small>
+        </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="companyEmail" class="form-label small fw-semibold text-secondary">Company Email</label>
+            <input 
+              type="email" 
+              id="companyEmail" 
+              formControlName="companyEmail" 
+              class="form-control form-control-lg fs-6" 
+              placeholder="hello@company.com"
+            >
+            <div *ngIf="companyEmailControl?.invalid && companyEmailControl?.touched" class="error-container">
+            <small *ngIf="companyEmailControl?.errors?.['required']">Required</small>
+            <small *ngIf="companyEmailControl?.errors?.['pattern']">Must be a valid email address</small>
+        </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="adminName" class="form-label small fw-semibold text-secondary">Admin Name</label>
+            <input 
+              type="text" 
+              id="adminName" 
+              formControlName="adminName" 
+              class="form-control form-control-lg fs-6" 
+              placeholder="John Doe"
+            >
+            <div *ngIf="adminNameControl?.invalid && adminNameControl?.touched" class="error-container">
+            <small *ngIf="adminNameControl?.errors?.['required']">Required</small>
+        </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="adminEmail" class="form-label small fw-semibold text-secondary">Admin Email</label>
+            <input 
+              type="email" 
+              id="adminEmail" 
+              formControlName="adminEmail" 
+              class="form-control form-control-lg fs-6" 
+              placeholder="john@company.com"
+            >
+            <div *ngIf="adminEmailControl?.invalid && adminEmailControl?.touched" class="error-container">
+            <small *ngIf="adminEmailControl?.errors?.['required']">Required</small>
+            <small *ngIf="adminEmailControl?.errors?.['pattern']">Must be a valid email address</small>
+        </div>
+          </div>
+
+          <div class="mb-4">
+            <label for="password" class="form-label small fw-semibold text-secondary">Password</label>
+            <input 
+              type="password" 
+              id="password" 
+              formControlName="adminPasswordPlain" 
+              class="form-control form-control-lg fs-6" 
+              placeholder="••••••••"
+            >
+            <div *ngIf="adminPasswordControl?.invalid && adminPasswordControl?.touched" class="error-container">
+            <small *ngIf="adminPasswordControl?.errors?.['required']">Required</small>
+            <small *ngIf="adminPasswordControl?.errors?.['pattern']">Password not up to 8 characters</small>
+        </div>
+          </div>
+
+          <button type="submit" class="btn btn-purple-submit w-100 py-3 fw-semibold mb-3" (click)="saveCompany()" [disabled]="!CompanyForm.valid">
+            Register Workspace
+          </button>
+        </form>
+
+        <div class="text-center small text-muted">
+          Already have an account? <a href="/company/login" class="text-purple link-offset-2 link-underline-hover fw-semibold">Log in</a>
+        </div>
+        
+      </div>
+    </div>
+
+  </div>
+</div>

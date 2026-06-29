@@ -1,0 +1,99 @@
+/* Ensure the component host stretches fully without layout constraints */
+:host {
+    display: block;
+    width: 100%;
+    min-height: 100vh;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100%;
+    height: 100%;
+    /* Remove display: flex, justify-content, and align-items completely */
+    background-color: #ffffff; 
+}
+
+/* Left Side Banner Overlays - Zero Margins & Square Edges */
+.banner-side {
+    background-image: linear-gradient(rgba(88, 28, 135, 0.9), rgba(59, 7, 100, 0.95)), url('/assets/img/banner-img.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+}
+
+.max-w-600 {
+    max-width: 600px;
+}
+
+.text-purple-light {
+    color: #e9d5ff;
+}
+
+.text-purple {
+    color: #581c87;
+}
+
+/* Form Inputs Custom Accent Clamps */
+.form-control:focus {
+    color: #212529;
+    background-color: #fff;
+    border-color: #a855f7;
+    outline: 0;
+    box-shadow: 0 0 0 0.25rem rgba(168, 85, 247, 0.15);
+}
+
+/* Main Theme Action Button Setup */
+.btn-purple-submit {
+    background-color: #581c87;
+    color: #ffffff;
+    border: none;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.btn-purple-submit:hover:not([disabled]) {
+    background-color: #4c1d95;
+    color: #ffffff;
+}
+
+.btn-purple-submit[disabled] {
+    background-color: #581c87;
+    opacity: 0.6;
+    color: #ffffff;
+    cursor: not-allowed !important;
+}
+
+/* Responsive Overrides for Mobile Viewports */
+@media (max-width: 767.98px) {
+    .banner-side {
+        min-height: 350px;
+    }
+}
+
+/* Container for all error messages under an input */
+.error-container {
+  margin-top: 0.4rem;
+  color: #dc3545; /* Standard error red */
+  font-size: 0.85rem;
+  font-weight: 500;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Specific styling for the input box when invalid */
+.input-error {
+  border-color: #dc3545 !important;
+}
+
+.input-error:focus {
+  box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.15) !important;
+}
+
+/* Optional: Add a small icon or bullet point before the message */
+small::before {
+  content: "⚠ ";
+  font-size: 0.9rem;
+}
