@@ -5,17 +5,16 @@
   </div>
 
   <nav class="sidebar-nav d-flex flex-column gap-1 p-3">
-    @for (item of navItems; track item.route) {
-      <a
-        [routerLink]="item.route"
-        routerLinkActive="nav-active"
-        [routerLinkActiveOptions]="{ exact: item.exact ?? false }"
-        class="nav-item d-flex align-items-center gap-2"
-      >
-        <i [class]="item.icon + ' nav-icon fa-fw'"></i>
-        {{ item.label }}
-      </a>
-    }
+    <a
+      *ngFor="let item of navItems"
+      [routerLink]="item.route"
+      routerLinkActive="nav-active"
+      [routerLinkActiveOptions]="{ exact: item.exact ?? false }"
+      class="nav-item d-flex align-items-center gap-2"
+    >
+      <i [class]="item.icon + ' nav-icon fa-fw'"></i>
+      {{ item.label }}
+    </a>
   </nav>
 
   <div class="sidebar-footer mt-auto border-top border-white border-opacity-10 p-3">
