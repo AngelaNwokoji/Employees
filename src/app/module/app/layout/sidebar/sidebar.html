@@ -1,0 +1,36 @@
+<aside class="sidebar d-flex flex-column" [class.sidebar-open]="isOpen">
+
+  <div class="sidebar-brand px-4 py-4 border-bottom border-white border-opacity-10">
+    <span class="fw-bold fs-5 text-white letter-spacing">Employees</span>
+  </div>
+
+  <nav class="sidebar-nav d-flex flex-column gap-1 p-3">
+    @for (item of navItems; track item.route) {
+      <a
+        [routerLink]="item.route"
+        routerLinkActive="nav-active"
+        [routerLinkActiveOptions]="{ exact: item.exact ?? false }"
+        class="nav-item d-flex align-items-center gap-2"
+      >
+        <i [class]="item.icon + ' nav-icon fa-fw'"></i>
+        {{ item.label }}
+      </a>
+    }
+  </nav>
+
+  <div class="sidebar-footer mt-auto border-top border-white border-opacity-10 p-3">
+    <a routerLink="/app/profile" class="user-card d-flex align-items-center gap-2 mb-2 text-decoration-none">
+      <div class="mini-avatar flex-shrink-0">A</div>
+      <div class="overflow-hidden">
+        <div class="text-white fw-semibold sidebar-user-name">{{ user.name }}</div>
+        <div class="sidebar-user-role">{{ user.role }}</div>
+      </div>
+    </a>
+
+    <button class="logout-btn d-flex align-items-center gap-2 w-100" (click)="logout()">
+      <i class="fa-solid fa-right-from-bracket"></i>
+      Logout
+    </button>
+  </div>
+
+</aside>

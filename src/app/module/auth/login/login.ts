@@ -1,7 +1,6 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { Ilogin } from '../auth.model';
-import { AuthService } from '../service/auth-service';
-import { ToastrService } from 'ngx-toastr';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -9,28 +8,17 @@ import { ToastrService } from 'ngx-toastr';
   templateUrl: './login.html',
   styleUrl: './login.scss',
 })
-export class Login implements OnInit {
-    toastr = inject(ToastrService);
+export class Login {
+  loginForm: Ilogin = {
+    email: '',
+    password: ''
+  };
 
-loginForm : Ilogin = {
-  email: '',
-  password: ''
-}
- companyLoginDetails: any[]=[]
+  showPassword = false;
 
- constructor(
-   private authService: AuthService
- ){}
-  ngOnInit(): void {
-    
-  }
-  submitLoginDetails(){
-    console.log(this.loginForm)
-    this.authService.adminLogin(this.loginForm).subscribe((res:any) => {
-      console.log("Response : ", res)
-      this.companyLoginDetails = res
-      console.log(this.companyLoginDetails)
-      this.toastr.success('Login successful')
-    })
+  constructor(private router: Router) {}
+
+  submitLoginDetails() {
+    this.router.navigateByUrl('/app');
   }
 }

@@ -1,11 +1,164 @@
-.btn-purple-submit:hover:not([disabled]) {
-    background-color: #4c1d95;
-    color: #ffffff;
+.login-page {
+  min-height: 100vh;
 }
 
-.btn-purple-submit[disabled] {
-    background-color: #581c87;
-    opacity: 0.6;
+// ── Left panel ────────────────────────────────────────────────
+.left-panel {
+  background: linear-gradient(145deg, #581c87 0%, #3b0764 55%, #1e0338 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.brand {
+  letter-spacing: 0.04em;
+  position: relative;
+  z-index: 1;
+}
+
+.welcome-badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.875rem;
+  border-radius: 999px;
+}
+
+.stats-row {
+  align-items: center;
+}
+
+.stat-block {
+  .stat-number {
+    font-size: 1.5rem;
+    font-weight: 800;
     color: #ffffff;
-    cursor: not-allowed !important;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.55);
+    margin-top: 0.2rem;
+  }
+}
+
+.stat-divider {
+  width: 1px;
+  height: 36px;
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.feature-pill {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+}
+
+// Decorative blobs
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.045);
+  pointer-events: none;
+}
+.blob-1 { width: 420px; height: 420px; top: -140px; right: -120px; }
+.blob-2 { width: 280px; height: 280px; bottom: 60px;  left: -80px; }
+.blob-3 { width: 180px; height: 180px; top: 40%;    right: -40px; }
+
+// ── Right panel ───────────────────────────────────────────────
+.form-wrapper {
+  width: 100%;
+  max-width: 420px;
+}
+
+.avatar-ring {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background-color: rgba(88, 28, 135, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Input fields with icon
+.field-wrapper {
+  position: relative;
+
+  .field-icon {
+    position: absolute;
+    left: 0.875rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    color: #9ca3af;
+    pointer-events: none;
+  }
+
+  .field-input {
+    padding-left: 2.625rem;
+
+    &:focus {
+      border-color: #a855f7;
+      box-shadow: 0 0 0 0.2rem rgba(168, 85, 247, 0.15);
+    }
+
+    &--padded-right {
+      padding-right: 2.75rem;
+    }
+  }
+}
+
+.toggle-visibility {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #9ca3af;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+
+  svg {
+    width: 17px;
+    height: 17px;
+    transition: color 0.15s ease;
+  }
+
+  &:hover svg {
+    color: #581c87;
+  }
+}
+
+.sign-in-btn {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  font-size: 0.95rem;
+  border-radius: 8px;
+}
+
+.text-purple {
+  color: #581c87;
+}
+
+.text-purple-link {
+  color: #581c87;
+  text-decoration: none;
+
+  &:hover {
+    color: #3b0764;
+    text-decoration: underline;
+  }
 }

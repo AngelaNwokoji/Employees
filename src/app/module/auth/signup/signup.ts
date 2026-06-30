@@ -15,6 +15,7 @@ export class Signup implements OnInit {
 
   CompanyForm!: FormGroup
   companies: any[] = []
+  showPassword = false;
 
   constructor(
     private formBuilder: FormBuilder,

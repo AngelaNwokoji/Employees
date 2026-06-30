@@ -1,0 +1,44 @@
+<header class="d-flex align-items-center justify-content-between px-3 px-md-4 bg-white border-bottom shadow-sm header-bar">
+
+  <div class="d-flex align-items-center gap-3">
+    <button class="hamburger-btn d-md-none" (click)="toggleSidebar.emit()" aria-label="Toggle menu">
+      <i class="fa-solid fa-bars fs-5"></i>
+    </button>
+    <h1 class="fs-6 fw-semibold mb-0 text-dark">{{ pageTitle }}</h1>
+  </div>
+
+  <div class="position-relative" #profileWrapper>
+    <button class="profile-btn d-flex align-items-center gap-2" (click)="toggleProfile()">
+      <div class="user-avatar">A</div>
+      <span class="small fw-medium text-secondary d-none d-sm-inline">Admin</span>
+      <i class="fa-solid fa-chevron-down chevron d-none d-sm-inline" [class.rotated]="profileMenuOpen"></i>
+    </button>
+
+    <div class="profile-menu" [class.show]="profileMenuOpen">
+      <div class="px-3 pt-3 pb-2">
+        <div class="fw-semibold text-dark" style="font-size: 0.875rem;">Admin User</div>
+        <div class="text-muted" style="font-size: 0.75rem;">admin&#64;company.com</div>
+      </div>
+
+      <hr class="my-1 mx-2">
+
+      <button class="profile-menu-item w-100" (click)="navigateTo('/app/profile')">
+        <i class="fa-solid fa-circle-user"></i>
+        Profile
+      </button>
+
+      <a href="#" class="profile-menu-item" (click)="profileMenuOpen = false">
+        <i class="fa-solid fa-gear"></i>
+        Settings
+      </a>
+
+      <hr class="my-1 mx-2">
+
+      <button class="profile-menu-item logout-item w-100" (click)="logout()">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        Logout
+      </button>
+    </div>
+  </div>
+
+</header>

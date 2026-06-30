@@ -6,7 +6,7 @@ import { FormsModule } from '@angular/forms';
 
 const routes: Routes = [
   {
-    path: 'login',
+    path: '',
     component: Login
   }
 ]

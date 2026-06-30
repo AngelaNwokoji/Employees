@@ -1,0 +1,12 @@
+<div class="d-flex min-vh-100">
+  <app-sidebar [isOpen]="sidebarOpen"></app-sidebar>
+
+  <div class="sidebar-backdrop d-md-none" [class.show]="sidebarOpen" (click)="toggleSidebar()"></div>
+
+  <div class="flex-grow-1 d-flex flex-column page-bg" style="min-width: 0;">
+    <app-header (toggleSidebar)="toggleSidebar()"></app-header>
+    <div class="flex-grow-1 p-3 p-md-4">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>

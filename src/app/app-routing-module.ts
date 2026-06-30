@@ -1,16 +1,23 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { App } from './app';
-
 
 const routes: Routes = [
-    {path: '', component: App},
-    {path: 'company', loadChildren: () => import('../app/module/auth/signup/signup-module').then(m => m.SignupModule)},
-    {path: 'company', loadChildren: ()=> import('../app/module/auth/login/login-module').then(m => m.LoginModule)}
+  {
+    path: '',
+    loadChildren: () => import('./module/home/home-module').then(m => m.HomeModule),
+  },
+  {
+    path: 'company',
+    loadChildren: () => import('./module/auth/auth-module').then(m => m.AuthModule),
+  },
+  {
+    path: 'app',
+    loadChildren: () => import('./module/app/dashboard-module').then(m => m.DashboardModule),
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class AppRoutingModule { }
+export class AppRoutingModule {}
